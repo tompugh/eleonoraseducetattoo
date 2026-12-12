@@ -44,7 +44,8 @@ return (<div className='home'>
             animation: 'zoom'
         }}
         layout={{
-            includeEndSeparator: true
+            includeEndSeparator: true,
+            mediaPositionOnMobile: 'bottom'
         }}
     />
 
@@ -59,7 +60,8 @@ return (<div className='home'>
         }}
         layout={{
             includeEndSeparator: true,
-            renderMediaOnLeftCol: true
+            renderMediaOnLeftCol: true,
+            mediaPositionOnMobile: 'bottom'
         }}
     />
 

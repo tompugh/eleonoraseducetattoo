@@ -214,12 +214,12 @@ p {
   overflow: hidden;
   transform: scale(1);
   // stato di uscita: aspetta 2s prima dello zoom out
-  transition: transform 0.6s ease 2s;
+  transition: transform 0.6s ease 0.5s;
 
   &.is-visible {
     transform: scale(1.1);
     // zoom in immediato
-    transition-duration: 2s;
+    transition-duration: 0.5s;
     transition-delay: 0s;
   }
 
