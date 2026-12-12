@@ -197,3 +197,27 @@ p {
   height: 2px;
   background-color: $primary;
 }
+
+//animations
+.ps-animation-zoom {
+  overflow: hidden;
+  transform: scale(1);
+  // stato di uscita: aspetta 2s prima dello zoom out
+  transition: transform 0.6s ease 2s;
+
+  &.is-visible {
+    transform: scale(1.1);
+    // zoom in immediato
+    transition-duration: 2s;
+    transition-delay: 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+    transition: none;
+
+    &.is-visible {
+      transform: none;
+    }
+  }
+}

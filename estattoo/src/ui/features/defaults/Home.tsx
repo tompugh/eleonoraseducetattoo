@@ -6,6 +6,7 @@ import logo from '../../../assets/logo_w.png';
 import defaultDecoration from '../../../assets/decor2.png';
 import dec3 from '../../../assets/decor3.png';
 import type { ReactElement } from 'react';
+import { useInView } from '../../common/hooks/useInView';
 
 export const Home = () => {
 
@@ -38,7 +39,11 @@ return (<div className='home'>
     <Section 
         title='Nuovo stile adatto a te' 
         text='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum consequat mi quis pretium semper. Proin luctus orci ac neque venenatis, quis commodo dolor posuere. Curabitur dignissim sapien quis cursus egestas. Donec blandit auctor arcu, nec pellentesque eros molestie eget. In consectetur aliquam hendrerit. Sed cursus mauris vitae ligula pellentesque, non pellentesque urna aliquet.'
-        media={<img src={pic1} />}
+        media={pic1}
+        mediaConfig={{
+            type: 'img',
+            animation: 'zoom'
+        }}
         layout={{
             includeEndSeparator: true
         }}
@@ -48,7 +53,11 @@ return (<div className='home'>
         title={"L'arte del tatuaggio"} 
         text='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum consequat mi quis pretium semper. Proin luctus orci ac neque venenatis, quis commodo dolor posuere. Curabitur dignissim sapien quis cursus egestas. Donec blandit auctor arcu, nec pellentesque eros molestie eget. In consectetur aliquam hendrerit. Sed cursus mauris vitae ligula pellentesque, non pellentesque urna aliquet.'
         decoration={dec3}
-        media={<img src={pic2} />}
+        media={pic2}
+        mediaConfig={{
+            type: 'img',
+            animation: 'zoom'
+        }}
         layout={{
             includeEndSeparator: true,
             renderMediaOnLeftCol: true
@@ -65,7 +74,11 @@ export type SectionProps = {
     title?: string;
     decoration?: string; //img path
     text?: string;
-    media?: ReactElement;
+    media?: string; //media path
+    mediaConfig: {
+        type: 'video'|'img'
+        animation?: 'zoom'
+    }
     layout?: {
         renderMediaOnLeftCol?: boolean;          // default false (media a destra)
         mediaPositionOnMobile?: 'top' | 'bottom'; // default 'top' (mobile/tablet)
@@ -73,7 +86,10 @@ export type SectionProps = {
     };
 };
 
-export const Section = ({ title, decoration, text, media, layout }: SectionProps) => {
+export const Section = ({ title, decoration, text, media, mediaConfig, layout }: SectionProps) => {
+
+    const { ref, inView } = useInView<HTMLDivElement>();
+    
     const {
         renderMediaOnLeftCol = false,
         mediaPositionOnMobile = 'top',
@@ -119,9 +135,12 @@ export const Section = ({ title, decoration, text, media, layout }: SectionProps
                     xs={{ span: 12, order: mediaStackedOrder }}
                     lg={{ span: 6, order: mediaDesktopOrder }}
                 >
-                    <div className='ps-img-box'>
+                    <div className='ps-img-box' >
                         {titleBox('desktop')}
-                        {media}
+                        {mediaConfig?.type === 'img'}
+                            <div ref={ref} className={`${mediaConfig?.animation && mediaConfig?.animation === 'zoom' ? `ps-animation-zoom ${inView ? ' is-visible' : ''}` : ''}`}>
+                                <img src={media} alt=''  />
+                            </div>
                     </div>
                 </Col>
             </Row>
