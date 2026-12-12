@@ -10,7 +10,8 @@ $sec-bg-opacity: $secondary-30;
 
   --ps-header-height: 100px;
   --ps-body-min-height: 100vh;
-  --ps-hero-box-height: 700px;
+  --ps-hero-height: 80vh;
+  --ps-section-height: 60vh;
 
   --text: #{$pr-contrast};
   --text-h: #{$pr-contrast};
@@ -144,6 +145,15 @@ p {
   }
 }
 
+//eneric section
+.section {
+  .section-col {
+    min-height: var(--ps-section-height);
+  }
+  .section-text-container {
+    z-index: 20;
+  }
+}
 
 // hero section
 .hero-section {
@@ -155,9 +165,10 @@ p {
     background: linear-gradient(180deg,rgba(92, 104, 89, 0.8) 0%, rgba(159, 177, 155, 0.2) 50%);
     // background-color: $sec-bg-opacity;
   }
+  height: var(--ps-hero-height);
   
   .media-box {
-    height: var(--ps-hero-box-height);
+    height: 100%;
   }
 }
 
@@ -170,8 +181,8 @@ p {
       }
 
       display: initial;
-      height: var(--ps-hero-box-height);
       position: absolute;
+      height: var(--ps-hero-height);
      }
   }
 }

@@ -5,7 +5,6 @@ import pic2 from '../../../assets/h2.png';
 import logo from '../../../assets/logo_w.png';
 import defaultDecoration from '../../../assets/decor2.png';
 import dec3 from '../../../assets/decor3.png';
-import type { ReactElement } from 'react';
 import { useInView } from '../../common/hooks/useInView';
 
 export const Home = () => {
@@ -25,7 +24,7 @@ return (<div className='home'>
             
         </div>
         <div className='media-box'>
-            <video width={'100%'} height="700" autoPlay loop controls style={{ objectFit: 'cover' }} src={heroVideo} itemType='video/mp4'>
+            <video width={'100%'} height="100%" autoPlay loop controls style={{ objectFit: 'cover' }} src={heroVideo} itemType='video/mp4'>
                 {/* <source src="heroVideo" type="video/mp4"> */}
                 Il tuo browser non supporta il tag video.
             </video>
@@ -120,27 +119,31 @@ export const Section = ({ title, decoration, text, media, mediaConfig, layout }:
     return (
         <>
             <Row className='section'>
-                <Col
+                <Col 
                     xs={{ span: 12, order: textStackedOrder }}
                     lg={{ span: 6, order: textDesktopOrder }}
                 >
-                    {titleBox('mobile')}
-                    <div className='decorator-img text-center mt-1'>
-                        <img src={decoration ?? defaultDecoration} alt='' />
+                    <div className='section-col'>
+                        {titleBox('mobile')}
+                        <div className='decorator-img text-center mt-1'>
+                            <img src={decoration ?? defaultDecoration} alt='' />
+                        </div>
+                        <p className='ps-text-box mt-5'>{text}</p>
                     </div>
-                    <p className='ps-text-box mt-5'>{text}</p>
                 </Col>
 
                 <Col
                     xs={{ span: 12, order: mediaStackedOrder }}
                     lg={{ span: 6, order: mediaDesktopOrder }}
                 >
-                    <div className='ps-img-box' >
-                        {titleBox('desktop')}
-                        {mediaConfig?.type === 'img'}
-                            <div ref={ref} className={`${mediaConfig?.animation && mediaConfig?.animation === 'zoom' ? `ps-animation-zoom ${inView ? ' is-visible' : ''}` : ''}`}>
-                                <img src={media} alt=''  />
-                            </div>
+                    <div className='section-col'>
+                        <div className='ps-img-box' >
+                            {titleBox('desktop')}
+                            {mediaConfig?.type === 'img'}
+                                <div ref={ref} className={`${mediaConfig?.animation && mediaConfig?.animation === 'zoom' ? `ps-animation-zoom ${inView ? ' is-visible' : ''}` : ''}`}>
+                                    <img src={media} alt=''  />
+                                </div>
+                        </div>
                     </div>
                 </Col>
             </Row>
