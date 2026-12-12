@@ -3,7 +3,9 @@ import heroVideo from '../../../assets/hero.mp4';
 import pic1 from '../../../assets/h1.png';
 import pic2 from '../../../assets/h2.png';
 import logo from '../../../assets/logo_w.png';
-import dec1 from '../../../assets/decoration1.png';
+import defaultDecoration from '../../../assets/decor2.png';
+import dec3 from '../../../assets/decor3.png';
+import type { ReactElement } from 'react';
 
 export const Home = () => {
 
@@ -33,80 +35,102 @@ return (<div className='home'>
         <div></div>
     </div>
 
-    <Row className='section'>
-        <Col lg='6' md='6' xs='12'>
-            <div className='mobile ps-title-box justify-content-center align-items-center flex-column'>
-                <div>
-                    <h1>Lo stile adatto a te</h1>
-                </div>
-                <div className='decorator'>
-                    <div></div>
-                </div>
-            </div>
-            <div className='decorator-img text-center mt-1'>
-                <img src={dec1} />
-            </div>
-            <p className='ps-text-box mt-5'>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum consequat mi quis pretium semper. Proin luctus orci ac neque venenatis, quis commodo dolor posuere. Curabitur dignissim sapien quis cursus egestas. Donec blandit auctor arcu, nec pellentesque eros molestie eget. In consectetur aliquam hendrerit. Sed cursus mauris vitae ligula pellentesque, non pellentesque urna aliquet.
-            </p>
+    <Section 
+        title='Nuovo stile adatto a te' 
+        text='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum consequat mi quis pretium semper. Proin luctus orci ac neque venenatis, quis commodo dolor posuere. Curabitur dignissim sapien quis cursus egestas. Donec blandit auctor arcu, nec pellentesque eros molestie eget. In consectetur aliquam hendrerit. Sed cursus mauris vitae ligula pellentesque, non pellentesque urna aliquet.'
+        media={<img src={pic1} />}
+        layout={{
+            includeEndSeparator: true
+        }}
+    />
 
-        </Col>
-        <Col lg='6' md='6' xs='12' >
-            <div className='ps-img-box'>
+    <Section 
+        title={"L'arte del tatuaggio"} 
+        text='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum consequat mi quis pretium semper. Proin luctus orci ac neque venenatis, quis commodo dolor posuere. Curabitur dignissim sapien quis cursus egestas. Donec blandit auctor arcu, nec pellentesque eros molestie eget. In consectetur aliquam hendrerit. Sed cursus mauris vitae ligula pellentesque, non pellentesque urna aliquet.'
+        decoration={dec3}
+        media={<img src={pic2} />}
+        layout={{
+            includeEndSeparator: true,
+            renderMediaOnLeftCol: true
+        }}
+    />
 
-                <div className='desktop ps-title-box justify-content-center align-items-center flex-column'>
-                    <div>
-                        <h1>Lo stile adatto a te</h1>
-                    </div>
-                    <div className='decorator'>
-                        <div></div>
-                    </div>
-                </div>
-                <img src={pic1} />
-            </div>
-        </Col>
-
-    </Row>
-
-    <div className='section-separator'>
-        <div></div>
-    </div>
-
-    <Row className='section'>
-        <Col lg='6' md='6' xs={{ span: 12, order: 2 }} md={{ span: 6, order: 1 }} >
-            <div className='ps-img-box'>
-
-                <div className='desktop ps-title-box justify-content-center align-items-center flex-column'>
-                    <div>
-                        <h1>Lo stile adatto a te</h1>
-                    </div>
-                    <div className='decorator'>
-                        <div></div>
-                    </div>
-                </div>
-                <img src={pic2} />
-            </div>
-        </Col>
-        <Col lg='6' xs={{ span: 12, order: 1 }} md={{ span: 6, order: 2 }} >
-            <div className='mobile ps-title-box justify-content-center align-items-center flex-column'>
-                <div>
-                    <h1>L'arte del tatuaggio</h1>
-                </div>
-                <div className='decorator'>
-                    <div></div>
-                </div>
-            </div>
-            <div className='decorator-img text-center mt-1'>
-                <img src={dec1} />
-            </div>
-            <p className='ps-text-box mt-5'>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum consequat mi quis pretium semper. Proin luctus orci ac neque venenatis, quis commodo dolor posuere. Curabitur dignissim sapien quis cursus egestas. Donec blandit auctor arcu, nec pellentesque eros molestie eget. In consectetur aliquam hendrerit. Sed cursus mauris vitae ligula pellentesque, non pellentesque urna aliquet.
-            </p>
-
-        </Col>
-
-    </Row>
+    
 
 
     </div>)
 }
+
+export type SectionProps = {
+    title?: string;
+    decoration?: string; //img path
+    text?: string;
+    media?: ReactElement;
+    layout?: {
+        renderMediaOnLeftCol?: boolean;          // default false (media a destra)
+        mediaPositionOnMobile?: 'top' | 'bottom'; // default 'top' (mobile/tablet)
+        includeEndSeparator?: boolean;           // default false
+    };
+};
+
+export const Section = ({ title, decoration, text, media, layout }: SectionProps) => {
+    const {
+        renderMediaOnLeftCol = false,
+        mediaPositionOnMobile = 'top',
+        includeEndSeparator = false,
+    } = layout ?? {};
+
+    const mediaOnTop = mediaPositionOnMobile === 'top';
+
+    // ordine quando le colonne sono impilate (< lg)
+    const mediaStackedOrder = mediaOnTop ? 1 : 2;
+    const textStackedOrder = mediaOnTop ? 2 : 1;
+
+    // ordine quando sono affiancate (>= lg)
+    const mediaDesktopOrder = renderMediaOnLeftCol ? 1 : 2;
+    const textDesktopOrder = renderMediaOnLeftCol ? 2 : 1;
+
+    const titleBox = (className: 'mobile' | 'desktop') => (
+        <div className={`${className} ps-title-box justify-content-center align-items-center flex-column`}>
+            <div>
+                <h1>{title}</h1>
+            </div>
+            <div className='decorator'>
+                <div></div>
+            </div>
+        </div>
+    );
+
+    return (
+        <>
+            <Row className='section'>
+                <Col
+                    xs={{ span: 12, order: textStackedOrder }}
+                    lg={{ span: 6, order: textDesktopOrder }}
+                >
+                    {titleBox('mobile')}
+                    <div className='decorator-img text-center mt-1'>
+                        <img src={decoration ?? defaultDecoration} alt='' />
+                    </div>
+                    <p className='ps-text-box mt-5'>{text}</p>
+                </Col>
+
+                <Col
+                    xs={{ span: 12, order: mediaStackedOrder }}
+                    lg={{ span: 6, order: mediaDesktopOrder }}
+                >
+                    <div className='ps-img-box'>
+                        {titleBox('desktop')}
+                        {media}
+                    </div>
+                </Col>
+            </Row>
+
+            {includeEndSeparator && (
+                <div className='section-separator'>
+                    <div></div>
+                </div>
+            )}
+        </>
+    );
+};
